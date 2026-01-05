@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Özür Dilerim ❤️</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        overflow: hidden;
+        background: #ffe6eb;
+        font-family: 'Arial', sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+
+    /* ARKA PLAN KALPLER */
+    .heart {
+        position: absolute;
+        color: red;
+        font-size: 12px;
+        opacity: 0.6;
+        animation: float 6s infinite ease-in-out,
+                   shake 0.4s infinite alternate;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0); }
+        50% { transform: translateY(-20px); }
+        100% { transform: translateY(0); }
+    }
+
+    @keyframes shake {
+        from { transform: translateX(-1px); }
+        to { transform: translateX(1px); }
+    }
+
+    /* ANA KUTU */
+    .box {
+        background: rgba(255,255,255,0.85);
+        padding: 40px;
+        border-radius: 20px;
+        z-index: 1;
+        max-width: 500px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+        color: #ff4d6d;
+        margin-bottom: 15px;
+    }
+
+    p {
+        color: #333;
+        font-size: 18px;
+        line-height: 1.6;
+    }
+
+    .buttons {
+        margin-top: 30px;
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 18px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    #yes {
+        background: #ff4d6d;
+        color: white;
+        margin-right: 15px;
+        transform: scale(1);
+    }
+
+    #no {
+        background: #ccc;
+        color: #333;
+    }
+
+    #yes:hover {
+        background: #ff1f4c;
+    }
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h1>Özür Dilerim ❤️</h1>
+    <p>
+        Seni üzdüğümü biliyorum…  
+        Kırdıysam kalbini, istemeden oldu.  
+        Her şeyden çok seni önemsiyorum  
+        ve bu hatayı telafi etmek istiyorum.
+        <br><br>
+        Bana bir şans verir misin?
+    </p>
+
+    <div class="buttons">
+        <button id="yes">EVET 💖</button>
+        <button id="no">HAYIR 💔</button>
+    </div>
+</div>
+
+<script>
+    /* ARKA PLAN KALPLER */
+    for (let i = 0; i < 50; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.top = Math.random() * 100 + "vh";
+        heart.style.fontSize = (8 + Math.random() * 10) + "px";
+        heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+        document.body.appendChild(heart);
+    }
+
+    /* BUTON MANTIĞI */
+    let scale = 1;
+    const yesBtn = document.getElementById("yes");
+    const noBtn = document.getElementById("no");
+
+    noBtn.addEventListener("click", () => {
+        scale += 0.2;
+        yesBtn.style.transform = `scale(${scale})`;
+    });
+
+    yesBtn.addEventListener("click", () => {
+        document.querySelector(".box").innerHTML = `
+            <h1>Teşekkür Ederim 💞</h1>
+            <p>
+                Söz veriyorum daha dikkatli olacağım.  
+                Gülüşün benim için her şeyden değerli ❤️
+            </p>
+        `;
+    });
+</script>
+
+</body>
+</html>
